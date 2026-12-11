@@ -1,0 +1,66 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #eff4eb;
+  background: #101813;
+  color-scheme: dark;
+  font-synthesis: none;
+  --muted: #adbbb1;
+  --line: #3b4b41;
+  --lime: #e7fa82;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+.wrap { width: min(1380px, calc(100% - 56px)); margin-inline: auto; }
+.topbar { border-bottom: 1px solid var(--line); }
+.bar-inner, .brand, .viewer-header, .viewer-footer, .seat-heading, .checkout > div {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.bar-inner { min-height: 68px; }
+.brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -.025em; }
+.logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--lime); color: #182317; font-size: 1.5rem; }
+main { padding-bottom: 44px; }
+.match { padding-block: clamp(24px, 4vw, 48px) 24px; }
+.match p { color: var(--muted); font-size: .93rem; }
+.match p span { margin-inline: 5px; color: var(--lime); }
+h1 { font-size: clamp(2rem, 5vw, 4.2rem); letter-spacing: -.06em; line-height: 1.03; margin-top: 8px; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: .98rem; }
+.booking { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); align-items: start; gap: 16px; }
+.viewer, .panel, .ticket-list { background: #1a251e; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.viewer-header, .panel, .ticket-list { padding: 16px; }
+.viewer-header p { color: var(--muted); font-size: .84rem; }
+.model { height: clamp(360px, 52vw, 610px); position: relative; background: #182722; }
+.model canvas { display: block; touch-action: none; cursor: grab; }
+.model canvas:active { cursor: grabbing; }
+.fallback { padding: 22px; }
+.viewer-footer { padding: 10px 16px; color: var(--muted); font: .68rem/1.2 ui-monospace, monospace; letter-spacing: .08em; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.quiet { background: #24332a; color: #f3f7ee; border: 1px solid var(--line); padding: 7px 10px; border-radius: 8px; font-size: .83rem; white-space: nowrap; }
+.quiet:hover, .stand:hover { background: #314439; }
+.stand-list { display: grid; gap: 7px; margin: 12px 0; }
+.stand { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 8px; text-align: left; color: inherit; border: 1px solid var(--line); background: #222f27; border-radius: 9px; padding: 8px 10px; font-size: .88rem; }
+.stand strong { font-weight: 600; color: var(--muted); }
+.stand[aria-pressed=true] { border-color: var(--lime); }
+.swatch { width: 8px; height: 8px; border-radius: 2px; }
+.seat-heading, .checkout { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pitch-direction, .legend { color: var(--muted); font-size: .73rem; margin: 7px 0; }
+.seat-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.seat-grid button { background: #80ab91; color: #102315; border: 0; border-radius: 4px; padding: 0; min-height: 29px; font-size: .72rem; font-weight: 700; }
+.seat-grid button:disabled { background: #45534c; color: #deded8; cursor: default; }
+.seat-grid button[aria-pressed=true], .primary { background: var(--lime); color: #17220e; }
+.legend { display: flex; flex-wrap: wrap; gap: 9px; }
+.legend span:nth-child(1) { color: #a9d5b9; }
+.legend span:nth-child(2) { color: var(--lime); }
+.checkout small { display: block; text-align: center; color: var(--muted); }
+.primary { display: block; width: 100%; padding: 10px; border: 0; border-radius: 8px; font-weight: 750; margin: 8px 0 4px; }
+.receipt, .notice { margin-top: 12px; padding: 10px; border-radius: 8px; background: #2c4934; font-size: .88rem; }
+.receipt button { margin-top: 6px; }
+.ticket-list { margin-bottom: 16px; }
+.ticket-list ul { margin-bottom: 0; padding-left: 22px; }
+.ticket-list strong { color: var(--lime); }
+@media (max-width: 850px) {
+  .booking { grid-template-columns: 1fr; }
+  .wrap { width: calc(100% - 24px); }
+  .model { height: clamp(285px, 62vw, 520px); }
+}
